@@ -157,6 +157,23 @@ redirect_from:
       </p>
     </section>
 
+    <section class="blog-section" id="blog">
+      <h2 class="noselect">Blog</h2>
+      <!-- To publish a post, add a Markdown file `_posts/YYYY-MM-DD-your-slug.md` with `layout: blog_post` and `title: "Your Title"`. It will appear here automatically. -->
+      {% if site.posts and site.posts.size > 0 %}
+      <ul class="blog-list">
+        {% for post in site.posts %}
+        <li class="blog-item">
+          <span class="blog-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+          <a class="blog-title" href="{{ post.url }}">{{ post.title }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="blog-empty">Posts coming soon.</div>
+      {% endif %}
+    </section>
+
     {% raw %}
     <section id="publications">
       <h2 class="noselect">Publications</h2>
@@ -509,23 +526,6 @@ redirect_from:
       </div>
     </section>
     {% endraw %}
-
-    <section class="blog-section" id="blog">
-      <h2 class="noselect">Blog</h2>
-      <!-- To publish a post, add a Markdown file `_posts/YYYY-MM-DD-your-slug.md` with `layout: blog_post` and `title: "Your Title"`. It will appear here automatically. -->
-      {% if site.posts and site.posts.size > 0 %}
-      <ul class="blog-list">
-        {% for post in site.posts %}
-        <li class="blog-item">
-          <span class="blog-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-          <a class="blog-title" href="{{ post.url }}">{{ post.title }}</a>
-        </li>
-        {% endfor %}
-      </ul>
-      {% else %}
-      <div class="blog-empty">Posts coming soon.</div>
-      {% endif %}
-    </section>
 
     <footer class="footer">
       <span>&copy; 2026 Jie Feng</span>
