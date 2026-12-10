@@ -1,4 +1,4 @@
-/* Minimalist academic homepage stylesheet inspired by nicklashansen.com */
+/* Minimalist academic homepage stylesheet */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -15,21 +15,22 @@ body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.62;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3 {
-  color: #2b3a4a;
+  color: #263545;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
 }
 
 h1 {
   font-size: 2.35em;
   line-height: 1.15;
-  margin: 0 0 12px 0;
+  margin: 0 0 11px 0;
 }
 
 h2 {
@@ -45,12 +46,19 @@ a {
 }
 
 a:hover,
-a:focus {
+a:focus-visible {
   color: #f09228;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(36, 113, 163, 0.45);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 p {
-  line-height: 1.62;
+  line-height: 1.64;
   margin: 0 0 14px 0;
   text-wrap: pretty;
 }
@@ -86,7 +94,7 @@ p {
   background: rgba(253, 253, 253, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e3e7ec;
   transform: translateY(-100%);
   transition: transform 0.28s ease;
   font-size: 14px;
@@ -103,28 +111,32 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .sticky-nav-name {
-  color: #2b3a4a;
+  color: #263545;
   font-size: 15.5px;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .sticky-nav-name:hover {
-  color: #2b3a4a;
+  color: #263545;
 }
 
 .sticky-nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
+  gap: 15px;
 }
 
 .sticky-nav-links a {
   color: #2471a3;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .sticky-nav-links a:hover {
@@ -138,20 +150,20 @@ p {
 }
 
 .header-div {
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e3e7ec;
   padding-bottom: 24px;
   display: flex;
   align-items: center;
 }
 
 .header-profile-picture {
-  width: 124px;
-  height: 124px;
+  width: 126px;
+  height: 126px;
   flex-shrink: 0;
   margin-right: 28px;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(44, 60, 76, 0.12);
+  box-shadow: 0 0 0 1px rgba(44, 60, 76, 0.10), 0 2px 8px rgba(44, 60, 76, 0.08);
   background-color: #eef1f4;
 }
 
@@ -171,15 +183,15 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-left: -8px;
+  gap: 4px;
+  margin-left: -9px;
 }
 
 .social-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 6px 9px;
   border-radius: 8px;
   color: #2c3c4c;
   font-size: 14px;
@@ -189,7 +201,7 @@ p {
 }
 
 .social-link:hover,
-.social-link:focus {
+.social-link:focus-visible {
   opacity: 1;
   color: #1a2632;
   background-color: rgba(44, 60, 76, 0.08);
@@ -197,16 +209,15 @@ p {
 }
 
 .social-link svg {
-  width: 16px;
-  height: 16px;
+  width: 15.5px;
+  height: 15.5px;
   flex-shrink: 0;
   fill: currentColor;
 }
 
-.social-divider {
-  color: #cfd6dd;
-  font-size: 13px;
-  user-select: none;
+.social-link svg.icon-tall {
+  width: 13.5px;
+  height: 15.5px;
 }
 
 /* Bio section */
@@ -226,10 +237,10 @@ p {
 .publication {
   display: flex;
   align-items: flex-start;
-  margin-bottom: 26px;
-  padding: 10px;
-  margin-left: -10px;
-  margin-right: -10px;
+  margin-bottom: 22px;
+  padding: 11px;
+  margin-left: -11px;
+  margin-right: -11px;
   border-radius: 10px;
   transition: background-color 0.18s ease;
 }
@@ -240,15 +251,23 @@ p {
 
 .row-media {
   flex-shrink: 0;
-  width: 210px;
-  height: 118px;
-  border-radius: 6px;
+  width: 212px;
+  height: 120px;
+  padding: 4px;
+  border-radius: 7px;
   background-color: #ffffff;
-  border: 1px solid #e6ebf0;
+  border: 1px solid #e5eaef;
+  box-shadow: 0 1px 2px rgba(44, 60, 76, 0.04);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.publication:hover .row-media {
+  border-color: #d3dce5;
+  box-shadow: 0 2px 6px rgba(44, 60, 76, 0.07);
 }
 
 .row-media img {
@@ -256,6 +275,11 @@ p {
   height: 100%;
   object-fit: contain;
   display: block;
+  transition: transform 0.22s ease;
+}
+
+.publication:hover .row-media img {
+  transform: scale(1.015);
 }
 
 .row-text {
@@ -268,9 +292,10 @@ p {
 .publication-title {
   font-weight: 600;
   font-size: 15.5px;
+  line-height: 1.38;
   color: #2471a3;
   display: inline-block;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .publication-title:hover {
@@ -279,22 +304,73 @@ p {
 
 .pub-authors {
   color: #2c3c4c;
-  font-size: 14.3px;
-}
-
-.pub-venue {
-  color: #4a5a6a;
   font-size: 14.2px;
 }
 
+.pub-venue {
+  color: #4f5f70;
+  font-size: 14.1px;
+}
+
 .pub-links {
-  margin-top: 3px;
-  font-size: 13.8px;
-  color: #8a99a8;
+  margin-top: 4px;
+  font-size: 13.7px;
+  color: #96a4b2;
 }
 
 .pub-links a {
   font-weight: 500;
+}
+
+.bib-toggle {
+  cursor: pointer;
+}
+
+.bibtex-box {
+  display: none;
+  position: relative;
+  margin-top: 8px;
+  background: #f3f6f9;
+  border: 1px solid #dce3ea;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+
+.bibtex-box.open {
+  display: block;
+}
+
+.bibtex-box pre {
+  margin: 0;
+  padding-right: 54px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #2c3c4c;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bibtex-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ffffff;
+  border: 1px solid #cfd8e2;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #3a4b5c;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bibtex-copy:hover {
+  background: #2471a3;
+  border-color: #2471a3;
+  color: #ffffff;
 }
 
 /* Blog Section */
@@ -346,7 +422,7 @@ p {
 .post-header {
   padding-top: 44px;
   padding-bottom: 18px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e3e7ec;
   margin-bottom: 28px;
 }
 
@@ -374,7 +450,7 @@ p {
 
 /* Footer */
 .footer {
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid #e3e7ec;
   margin-top: 56px;
   padding: 16px 0 36px 0;
   color: #8c98a4;
@@ -394,7 +470,7 @@ p {
   color: #5d6d7e;
 }
 
-/* Copy-email toast */
+/* Copy toast */
 .toast {
   position: fixed;
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -433,8 +509,8 @@ p {
 
   .header-profile-picture {
     margin: 0 auto 14px auto;
-    width: 136px;
-    height: 136px;
+    width: 134px;
+    height: 134px;
   }
 
   .header-links {
@@ -445,7 +521,7 @@ p {
   .publication {
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 32px;
+    margin-bottom: 30px;
   }
 
   .row-media {
@@ -462,7 +538,7 @@ p {
 
   .sticky-nav-links {
     gap: 10px;
-    font-size: 13px;
+    font-size: 12.8px;
   }
 
   .sticky-nav-name {
