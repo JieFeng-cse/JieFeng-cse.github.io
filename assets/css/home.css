@@ -52,6 +52,7 @@ a:focus {
 p {
   line-height: 1.62;
   margin: 0 0 14px 0;
+  text-wrap: pretty;
 }
 
 .bold, strong {
