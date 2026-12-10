@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jie Feng">
   <title>{{ page.title }} — Jie Feng</title>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/home.css?v=4">
+  <link rel="stylesheet" href="/assets/css/home.css?v=6">
   <script>
     window.MathJax = {
       tex: {
@@ -20,27 +21,122 @@
       },
       options: {
         skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        ready: function() {
+          document.querySelectorAll('.post-body p, .post-body li, .post-body td, .post-body th, .post-body blockquote').forEach(function(el) {
+            if (el.innerHTML.indexOf('$') !== -1 && el.innerHTML.indexOf('<em>') !== -1) {
+              el.innerHTML = el.innerHTML.replace(/\$([^$<>]*(?:<\/?em>[^$<>]*)+)\$/g, function(match, inner) {
+                return '$' + inner.replace(/<\/?em>/g, '_') + '$';
+              });
+            }
+          });
+          MathJax.startup.defaultReady();
+        }
       }
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <div class="content">
+  <div class="content blog-post-content">
     <div class="post-header">
-      <a class="post-back" href="/">&larr; Jie Feng</a>
-      <h1>{{ page.title }}</h1>
-      {% if page.date %}
-      <div class="post-meta">{{ page.date | date: "%B %-d, %Y" }}</div>
-      {% endif %}
+      <div class="post-nav-top">
+        <a class="post-back" href="/">&larr; Jie Feng</a>
+        <a class="post-back" href="/blog/">All Posts</a>
+      </div>
+      <h1 class="post-title-main">{{ page.title }}</h1>
+      <div class="post-meta">
+        <span>Jie Feng</span>
+        {% if page.date %}<span> &middot; {{ page.date | date: "%B %Y" }}</span>{% endif %}
+        <span class="post-reading-time" id="reading-time"></span>
+      </div>
     </div>
-    <article class="post-body">
+
+    {% if page.toc %}
+    <nav class="post-toc" id="post-toc" aria-label="Table of contents" hidden>
+      <details open>
+        <summary>Contents</summary>
+        <ol id="post-toc-list"></ol>
+      </details>
+    </nav>
+    {% endif %}
+
+    <article class="post-body" id="post-body">
       {{ content }}
     </article>
+
     <footer class="footer">
       <span>&copy; {{ site.time | date: "%Y" }} Jie Feng</span>
       <span><a href="/">Home</a> &middot; <a href="/blog/">Blog</a></span>
     </footer>
   </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var body = document.getElementById("post-body");
+      if (!body) return;
+
+      // 1. Estimated reading time
+      var words = (body.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+      var mins = Math.max(1, Math.round(words / 220));
+      var rt = document.getElementById("reading-time");
+      if (rt) rt.textContent = " · " + mins + " min read";
+
+      // 2. Wrap wide Markdown tables in horizontal scroll cards
+      body.querySelectorAll("table").forEach(function(table) {
+        if (table.parentElement && table.parentElement.classList.contains("table-wrap")) return;
+        var wrap = document.createElement("div");
+        wrap.className = "table-wrap";
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+
+      // 3. Frame standalone paragraph images, adopting an adjacent italic Figure caption if present
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightbox-img");
+      body.querySelectorAll("p > img:only-child").forEach(function(img) {
+        var p = img.parentElement;
+        var next = p.nextElementSibling;
+        var fig = document.createElement("figure");
+        fig.className = "post-figure";
+        p.parentNode.insertBefore(fig, p);
+        fig.appendChild(img);
+        if (next && next.tagName === "P" && next.children.length === 1 && next.firstElementChild.tagName === "EM") {
+          var cap = document.createElement("figcaption");
+          cap.innerHTML = next.innerHTML;
+          fig.appendChild(cap);
+          next.remove();
+        }
+        p.remove();
+      });
+
+      body.querySelectorAll("img").forEach(function(img) {
+        img.addEventListener("click", function() {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt || "";
+          lightbox.hidden = false;
+        });
+      });
+
+      if (lightbox) {
+        lightbox.addEventListener("click", function() {
+          lightbox.hidden = true;
+          lightboxImg.src = "";
+        });
+        document.addEventListener("keydown", function(e) {
+          if (e.key === "Escape" && !lightbox.hidden) {
+            lightbox.hidden = true;
+            lightboxImg.src = "";
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
