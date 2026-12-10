@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/home.css?v=6">
+  <link rel="stylesheet" href="/assets/css/home.css?v=7">
+  {% if page.bilingual %}
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("lang");
+      var saved = null;
+      try { saved = localStorage.getItem("jie_blog_lang"); } catch (e) {}
+      var lang = (q === "zh" || q === "en") ? q : (saved === "zh" ? "zh" : "en");
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    })();
+  </script>
+  {% endif %}
   <script>
     window.MathJax = {
       tex: {
@@ -42,13 +55,22 @@
   <div class="content blog-post-content">
     <div class="post-header">
       <div class="post-nav-top">
-        <a class="post-back" href="/">&larr; Jie Feng</a>
-        <a class="post-back" href="/blog/">All Posts</a>
+        <div class="post-nav-links">
+          <a class="post-back" href="/">&larr; Jie Feng</a>
+          <span class="post-nav-sep">&middot;</span>
+          <a class="post-back" href="/blog/" data-i18n-en="All Posts" data-i18n-zh="全部文章">All Posts</a>
+        </div>
+        {% if page.bilingual %}
+        <div class="lang-switch noselect" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+        {% endif %}
       </div>
-      <h1 class="post-title-main">{{ page.title }}</h1>
+      <h1 class="post-title-main" id="post-title"{% if page.title_zh %} data-i18n-en="{{ page.title | escape }}" data-i18n-zh="{{ page.title_zh | escape }}"{% endif %}>{{ page.title }}</h1>
       <div class="post-meta">
         <span>Jie Feng</span>
-        {% if page.date %}<span> &middot; {{ page.date | date: "%B %Y" }}</span>{% endif %}
+        {% if page.date %}<span data-i18n-en=" &middot; {{ page.date | date: '%B %Y' }}" data-i18n-zh=" &middot; {{ page.date | date: '%Y 年 %-m 月' }}"> &middot; {{ page.date | date: "%B %Y" }}</span>{% endif %}
         <span class="post-reading-time" id="reading-time"></span>
       </div>
     </div>
@@ -66,9 +88,33 @@
       {{ content }}
     </article>
 
+    <script>
+      (function() {
+        var body = document.getElementById("post-body");
+        if (!body) return;
+        var split = body.querySelector(".lang-split");
+        if (!split) return;
+        var enPane = document.createElement("div");
+        enPane.className = "lang-pane lang-en";
+        var zhPane = document.createElement("div");
+        zhPane.className = "lang-pane lang-zh";
+        var target = enPane;
+        Array.prototype.slice.call(body.childNodes).forEach(function(node) {
+          if (node === split) {
+            target = zhPane;
+            body.removeChild(split);
+          } else {
+            target.appendChild(node);
+          }
+        });
+        body.appendChild(enPane);
+        body.appendChild(zhPane);
+      })();
+    </script>
+
     <footer class="footer">
       <span>&copy; {{ site.time | date: "%Y" }} Jie Feng</span>
-      <span><a href="/">Home</a> &middot; <a href="/blog/">Blog</a></span>
+      <span><a href="/" data-i18n-en="Home" data-i18n-zh="首页">Home</a> &middot; <a href="/blog/" data-i18n-en="Blog" data-i18n-zh="博客">Blog</a></span>
     </footer>
   </div>
 
@@ -81,13 +127,86 @@
       var body = document.getElementById("post-body");
       if (!body) return;
 
-      // 1. Estimated reading time
-      var words = (body.textContent || "").trim().split(/\s+/).filter(Boolean).length;
-      var mins = Math.max(1, Math.round(words / 220));
+      var enPane = body.querySelector(".lang-en");
+      var zhPane = body.querySelector(".lang-zh");
       var rt = document.getElementById("reading-time");
-      if (rt) rt.textContent = " · " + mins + " min read";
+      var titleEl = document.getElementById("post-title");
+      var langBtns = document.querySelectorAll("[data-lang-btn]");
 
-      // 2. Wrap wide Markdown tables in horizontal scroll cards
+      function updateReadingTime(lang) {
+        if (!rt) return;
+        if (lang === "zh" && zhPane) {
+          var zhText = (zhPane.textContent || "").trim();
+          var cjk = (zhText.match(/[\u4e00-\u9fff]/g) || []).length;
+          var latinWords = zhText.replace(/[\u4e00-\u9fff]/g, " ").trim().split(/\s+/).filter(Boolean).length;
+          var minsZh = Math.max(1, Math.round((cjk + latinWords * 1.8) / 420));
+          rt.textContent = " · 阅读约 " + minsZh + " 分钟";
+        } else {
+          var src = enPane || body;
+          var words = (src.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+          var minsEn = Math.max(1, Math.round(words / 220));
+          rt.textContent = " · " + minsEn + " min read";
+        }
+      }
+
+      function applyLanguage(lang, pushUrl) {
+        var activeLang = (lang === "zh" && zhPane) ? "zh" : "en";
+        document.documentElement.setAttribute("data-lang", activeLang);
+        document.documentElement.setAttribute("lang", activeLang === "zh" ? "zh-CN" : "en");
+
+        document.querySelectorAll("[data-i18n-en]").forEach(function(el) {
+          var val = el.getAttribute(activeLang === "zh" ? "data-i18n-zh" : "data-i18n-en");
+          if (val !== null) el.textContent = val;
+        });
+
+        if (titleEl) {
+          document.title = titleEl.textContent + " — Jie Feng";
+        }
+
+        langBtns.forEach(function(btn) {
+          var isMatch = btn.getAttribute("data-lang-btn") === activeLang;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+
+        updateReadingTime(activeLang);
+
+        if (enPane && zhPane) {
+          var hidePane = activeLang === "zh" ? enPane : zhPane;
+          var showPane = activeLang === "zh" ? zhPane : enPane;
+          hidePane.querySelectorAll("video").forEach(function(v) {
+            try { v.pause(); } catch (e) {}
+          });
+          showPane.querySelectorAll("video[autoplay]").forEach(function(v) {
+            try {
+              var p = v.play();
+              if (p && typeof p.catch === "function") p.catch(function() {});
+            } catch (e) {}
+          });
+        }
+
+        try { localStorage.setItem("jie_blog_lang", activeLang); } catch (e) {}
+
+        if (pushUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          if (activeLang === "zh") {
+            url.searchParams.set("lang", "zh");
+          } else {
+            url.searchParams.delete("lang");
+          }
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+      }
+
+      langBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          applyLanguage(btn.getAttribute("data-lang-btn"), true);
+        });
+      });
+
+      applyLanguage(document.documentElement.getAttribute("data-lang") || "en", false);
+
+      // Wrap wide Markdown tables in horizontal scroll cards
       body.querySelectorAll("table").forEach(function(table) {
         if (table.parentElement && table.parentElement.classList.contains("table-wrap")) return;
         var wrap = document.createElement("div");
@@ -96,7 +215,7 @@
         wrap.appendChild(table);
       });
 
-      // 3. Frame standalone paragraph images, adopting an adjacent italic Figure caption if present
+      // Frame standalone paragraph images, adopting an adjacent italic Figure caption if present
       var lightbox = document.getElementById("lightbox");
       var lightboxImg = document.getElementById("lightbox-img");
       body.querySelectorAll("p > img:only-child").forEach(function(img) {
