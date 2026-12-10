@@ -5,6 +5,9 @@ title_zh: "如果强化学习的 Critic 是预训练好的？"
 date: 2026-12-09
 permalink: /blog/what-if-your-rl-critic-came-pretrained/
 bilingual: true
+summary: "Adapting off-the-shelf tabular foundation models to estimate RL state values zero-shot in-context—and visualizing which physical past experiences cross-row attention retrieves along unseen robot rollouts."
+teaser_video: /images/blog/rl-value-tabfm/video1_ant_multimodel_attention_rollout.mp4
+code_url: https://github.com/JieFeng-cse/tabpfn-value
 ---
 
 One of the challenges in on-policy actor-critic methods such as PPO is that the critic learns a moving target. As the actor improves, its value function $$V^\pi$$ changes, and the critic must continually adapt.

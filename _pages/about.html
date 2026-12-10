@@ -30,7 +30,7 @@ redirect_from:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/home.css?v=7">
+  <link rel="stylesheet" href="/assets/css/home.css?v=8">
   <script>
     function showToast(message) {
       var toast = document.getElementById("toast");
@@ -161,14 +161,31 @@ redirect_from:
       <h2 class="noselect">Blog</h2>
       <!-- To publish a post, add a Markdown file `_posts/YYYY-MM-DD-your-slug.md` with `layout: blog_post` and `title: "Your Title"`. It will appear here automatically. -->
       {% if site.posts and site.posts.size > 0 %}
-      <ul class="blog-list">
+      <div class="blog-cards">
         {% for post in site.posts %}
-        <li class="blog-item">
-          <span class="blog-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-          <a class="blog-title" href="{{ post.url }}">{{ post.title }}</a>
-        </li>
+        <div class="blog-card">
+          <div class="blog-card-header">
+            <div class="blog-card-title-row">
+              <a class="blog-card-title" href="{{ post.url }}">{{ post.title }}</a>
+              <span class="blog-card-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+            </div>
+            {% if post.summary %}
+            <p class="blog-card-summary">{{ post.summary }}</p>
+            {% endif %}
+            <div class="blog-card-links">
+              <a href="{{ post.url }}?lang=en">English</a>{% if post.bilingual %} / <a href="{{ post.url }}?lang=zh">中文</a>{% endif %}{% if post.code_url %} / <a href="{{ post.code_url }}" target="_blank" rel="noopener">code</a>{% endif %}
+            </div>
+          </div>
+          {% if post.teaser_video %}
+          <div class="blog-card-media">
+            <video controls autoplay loop muted playsinline preload="metadata">
+              <source src="{{ post.teaser_video }}" type="video/mp4">
+            </video>
+          </div>
+          {% endif %}
+        </div>
         {% endfor %}
-      </ul>
+      </div>
       {% else %}
       <div class="blog-empty">Posts coming soon.</div>
       {% endif %}
