@@ -7,14 +7,14 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : ""
-title_separator          : ""
+title                    : "Jie Feng"
+title_separator          : "—"
 name                     : &name "Jie Feng"
-description              : &description "Student at University of California, San Diego"
-url                      : https://jiefeng-cse.github.io/ # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
+description              : &description "Jie Feng — Learning, Control, and Foundation Models for Physical Systems"
+url                      : https://jiefeng-cse.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "jiefeng-cse.github.io"
-teaser                   : "taverna.jpeg" # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
+repository               : "JieFeng-cse/JieFeng-cse.github.io"
+teaser                   : "profile.jpg" # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
@@ -79,14 +79,14 @@ analytics:
 # Site Author
 author:
   name             : "Jie Feng"
-  avatar           : "taverna.jpeg"
+  avatar           : "profile.jpg"
   bio              : 
-  textemail        : #"jason222hh@gmail.com"
+  textemail        : "jif005@ucsd.edu"
   location         : 
   employer         : 
-  googlescholar    : #"https://scholar.google.com/citations?user=izXkblIAAAAJ&hl=en"
+  googlescholar    : "https://scholar.google.com/citations?user=izXkblIAAAAJ&hl=en"
   personal         : #"yes"
-  email            :
+  email            : "jif005@ucsd.edu"
   uri              :
   bitbucket        :
   codepen          :
@@ -94,7 +94,7 @@ author:
   flickr           :
   facebook         :
   foursquare       :
-  github           : 
+  github           : "JieFeng-cse"
   google_plus      :
   keybase          :
   instagram        :
@@ -192,12 +192,12 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
+      layout: blog_post
+      author_profile: false
+      read_time: false
+      comments: false
+      share: false
+      related: false
   # _pages
   - scope:
       path: ""
