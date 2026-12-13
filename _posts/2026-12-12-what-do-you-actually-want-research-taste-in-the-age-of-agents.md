@@ -1,8 +1,10 @@
 ---
 layout: blog_post
 title: "What Do You Actually Want? Research Taste in the Age of Agents"
+title_zh: "Agent 时代，你到底想要什么？——谈科研品味及其塑造"
 date: 2026-12-12
 permalink: /blog/what-do-you-actually-want-research-taste-in-the-age-of-agents/
+bilingual: true
 summary: "Tracing eighty years of programming abstractions—from machine code to AI agents—to explore what research taste actually means: identifying an ambitious problem that matters, forming a vision of a good solution, and relentlessly asking why."
 ---
 
@@ -226,3 +228,188 @@ And now, after decades of figuring out how to tell machines what to do, we are i
 Dream boldly. Ask why. Carry your questions with you.
 
 The possibilities are endless.
+
+<div class="lang-split" hidden></div>
+
+这次写的真的比较长比较绕，所以提前给出 **TL;DR：**
+
+我认为，科研品味在于找到一个宏大的问题（一时半会儿解决不了），认为这个问题重要，并对这个问题理想的解有一个看法。这个看法会告诉你什么东西重要，什么东西不重要。
+
+怎么去塑造这个科研品味呢，我自己的方法是：不停地去问为什么？为什么这个问题重要，为什么这个解可能是好的？去解构背后的假设。
+
+这个问题会让你惶恐，因为你很可能不知道如何回答。这需要一点勇气，但是，请问下去。然后不断尝试，去验证。在这个过程中，你会塑造你的科研品味。我也正在这个进程中，共勉。
+
+**暴论：**
+
+**三个代表，就是江主席对国家机器这个 Agent 系统，提出的 Vibe Coding Prompt。**
+
+下文你会看到什么，我的梳理过程。我从编程语言的历史为锚点，梳理了我的思考过程，希望能有所启发。
+
+## 一、为什么科研品味重要？
+
+Agent 的极速发展，带来了极速的焦虑蔓延，执行层的价值一步步减少，几乎所有的先行者给出的答案都是，提升科研品味。
+
+所以问题就到了，什么是所谓的科研品味，以及如何提升科研品味。
+
+我已经写过一次科研品味，我之前的想法是，你关注的是什么问题，你认为什么有价值，就是你的科研品味。但是我一直都觉得，这个写得不够具体，当时也没有想到该如何进一步深化。
+
+今天突然福至心灵，于是记录一下。
+
+首先，为什么科研品味重要，它在做什么？
+
+## 二、编程语言的抽象化历史
+
+我想要稍微（很长）梳理一下历史，来给它一个坚实的注脚。编程语言从1940年代发展至今，是一部人类不断将实现细节交给机器，提高思考层次的历史。
+
+### 机器语言与汇编语言
+
+1940年代的机器语言，就是0101010，人需要了解 CPU 指令、寄存器、内存地址的二进制表示，来编程。
+
+这太难了，硅基思维碳基生物如何理解。
+
+怎么办，要用人类能理解的符号替代二进制指令。这带来了汇编语言，这样至少做到对程序的理解。这一步二进制变成了符号，但是符号仍然需要按机器指令的逻辑来编程。
+
+### 高级语言
+
+机器指令的逻辑太诡异了，这不符合开发人员的思考逻辑。于是进一步发展，高级语言，代表有1957年的 FORTRAN，科学家可以直接使用接近数学公式的语言描述计算。
+
+直观一点，用 x86 汇编语法举例，`c = a + b` 是这样的：
+
+```asm
+MOV EAX, [a]    ; 从内存读取 a，存入寄存器 EAX
+ADD EAX, [b]    ; 将 b 加到 EAX
+MOV [c], EAX    ; 将计算结果写入内存 c
+```
+
+高级语言时代，你终于可以
+
+```
+c = a + b
+```
+
+了！这是飞跃！
+
+这下终于，不需要专门的机器语言程序员也可以写代码了，可怜1940–1950年代的程序员，失业了（如果没有在学习迭代的话）。
+
+### 结构化编程
+
+结构化编程时代，1960–1970年代，Pascal、C 出现，1968年，Dijkstra 发表了著名的 *Go To Statement Considered Harmful*，这个我们现在觉得不可理解的 paper，在当时有重要的影响。
+
+结构化编程开始强调循环、条件分支、函数、层次化结构。函数成为了人们需要理解的计算单元。抽象掉了底层控制流和内部实现（那些 GOTO），人负责算法分解和逻辑设计。
+
+但是大型的软件中，大量函数和数据之间的依赖关系难以管理。
+
+这是什么意思呢？
+
+函数封装了计算过程，但不一定封装计算所依赖的数据和状态。
+
+```python
+soc = 0.5
+capacity = 100
+efficiency = 0.95
+
+def charge(power):
+    global soc
+    soc += power * efficiency / capacity
+
+def discharge(power):
+    global soc
+    soc -= power / efficiency / capacity
+
+def calculate_profit(price):
+    return soc * capacity * price
+```
+
+### 面向对象编程
+
+下一步就是解决这个问题，基本思考单位从计算过程（函数），转变为具有状态和行为的实体（对象）。这就来了面向对象编程。
+
+```python
+class Battery:
+    def __init__(self):
+        self.soc = 0.5
+        self.capacity = 100
+        self.efficiency = 0.95
+
+    def charge(self, power):
+        self.soc += power * self.efficiency / self.capacity
+
+    def discharge(self, power):
+        self.soc -= power / self.efficiency / self.capacity
+```
+
+代表就是 C++、Java。现在，程序员不需要知道内部状态如何存储了。
+
+### 声明式编程
+
+然后是声明式语言，比如说 SQL，以及各种数学优化建模语言。此前，编程需要人们描述计算过程，声明式编程开始直接允许人们描述结果。
+
+SQL 里，人只需要定义想得到什么数据，数据库自行决定如何搜索，是否使用索引。
+
+数学优化也是一样，人只定义目标函数和约束条件，求解器负责寻找解。当然我不是说背后的求解就不重要了，依然有很多人在做，只是绝大部分使用者就不再考虑背后的内容。
+
+### 1990年以后
+
+我们更为熟悉，Python、MATLAB、NumPy、PyTorch 进一步提高抽象程度。大量的成熟算法和工程实现变成了调用，人负责选择工具，组合能力，设计工作流。
+
+机器学习的到来其实改变了很多东西。比如预测，以前需要手动定义关系，现在这些关系是学习的。比如分类，学 CV 的同学都知道这个过程。
+
+## 三、Agent 时代
+
+梳理了这个历史以后，是不是 Agent 时代的来临其实挺自然的。
+
+**只是这次我们不再看历史，我们就在历史的进程中。（震撼！）**
+
+这一次进一步抽象了算法选择，甚至工具选择（要哪个包），代码编写都已经变得廉价，越来越多的求解过程以及工程实现都可以抽象掉了。
+
+那么现在人的工作在哪里呢？
+
+**你想要什么？你想要的这个东西，你觉得是什么样子的？**
+
+我觉得科研品味就是在解决这个问题，所以它很重要。
+
+三个代表提出，中国共产党要代表中国先进生产力的发展要求，代表中国先进文化的前进方向，代表中国最广大人民的根本利益。
+
+这就是江主席在最高层 Vibe Coding，他提出了要求，然后 Agent 开始执行。
+
+现在，每个拥有 Agent 的人都可以这么做。你关注的问题是什么，你觉得应该有的解是什么，为什么？然后你快速迭代，完善你的思考。
+
+在这个框架下，Yann LeCun 认为智能是很重要的问题，representation 是核心，并对高质量的 representation 有一系列定义，核心尝试方法论是 JEPA。
+
+Sutton 有一套理解，有 *The Bitter Lesson*，有 *Era of Experience*，有他认为的 RL paradigm。
+
+**你的理解是什么？**
+
+我的理解是什么？我目前的理解偏向于 representation 和 search 是核心，但是我需要更多的阅读去进一步地梳理。
+
+我认为良好的智能应该是有高质量的 representation，应该有不断学习的能力，学习应该由长短期记忆来 structure，不断学习由交互实现。
+
+这是我核心的观点，于是我会去关注 RL、representation learning、continual learning。
+
+我个人不那么追求 AGI，因为我不想伺候 robot lord（其实没仔细想为什么）。
+
+我最关注的问题是，能源问题，我认为这是人类核心问题，我目前最关注的是能源调配问题。因为能源向来是分配不均的，高效使用能源是人类长期发展的重要因素。
+
+## 四、什么是科研品味？
+
+所以回到主题，在 Agent 时代，这个问题终于抽象成了，你想要什么？
+
+**你想要的东西变成 benchmark，然后 Agent 开始 hill-climb。**
+
+你想要的越清晰，Agent 做得越好。
+
+于是，research taste 变成了对使用者的要求，你想要什么，你的想法是什么，然后通过不断的尝试，让想法清晰，让路线明确，有越来越好的任务定义、约束和成功标准。
+
+这个时代，Agent 的问题在于人的目标和 Agent 理解的目标的错配，错误的积累，这是目前 Agent 研究的重要问题（是么，不准确的话欢迎批评指正）。
+
+## 五、如何塑造科研品味？
+
+我觉得想要让 research taste 变好，先大胆地，许下你的愿望。
+
+**我要赚一个亿！**
+
+然后，你要怎么赚？为什么这条路能走通？
+
+这些追问在追究这些判断背后的假设，不断的追问会一步步塑造科研品味。当然这些追问需要你的观察、实验来佐证。
+
+**大胆想，大胆问，带着问题前进，一切皆有可能。**
