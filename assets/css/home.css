@@ -474,7 +474,7 @@ p {
 .blog-card-links {
   font-size: 13.7px;
   color: #96a4b2;
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 
 .blog-card-links a {
@@ -482,6 +482,7 @@ p {
 }
 
 .blog-card-media {
+  margin-top: 12px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid #e5ebf1;
