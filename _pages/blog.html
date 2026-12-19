@@ -15,7 +15,7 @@ author_profile: false
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/home.css?v=9">
+  <link rel="stylesheet" href="/assets/css/home.css?v=10">
 </head>
 <body>
   <div class="content">
@@ -45,6 +45,10 @@ author_profile: false
             <source src="{{ post.teaser_video }}" type="video/mp4">
           </video>
         </div>
+        {% elsif post.image %}
+        <a class="blog-card-media" href="{{ post.url }}">
+          <img src="{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
+        </a>
         {% endif %}
       </div>
       {% endfor %}

@@ -489,7 +489,12 @@ p {
   background: #f8fafc;
 }
 
-.blog-card-media video {
+a.blog-card-media {
+  display: block;
+}
+
+.blog-card-media video,
+.blog-card-media img {
   width: 100%;
   height: auto;
   display: block;
