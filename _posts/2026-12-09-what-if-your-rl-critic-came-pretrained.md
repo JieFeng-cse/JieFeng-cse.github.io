@@ -6,6 +6,7 @@ date: 2026-12-09
 permalink: /blog/what-if-your-rl-critic-came-pretrained/
 bilingual: true
 summary: "Adapting off-the-shelf tabular foundation models to estimate RL state values zero-shot in-context—and visualizing which physical past experiences cross-row attention retrieves along unseen robot rollouts."
+image: /images/blog/rl-value-tabfm/fig6_running_value_trajectories_crash_vs_survive.png
 teaser_video: /images/blog/rl-value-tabfm/video1_ant_multimodel_attention_rollout.mp4
 code_url: https://github.com/JieFeng-cse/tabpfn-value
 ---
