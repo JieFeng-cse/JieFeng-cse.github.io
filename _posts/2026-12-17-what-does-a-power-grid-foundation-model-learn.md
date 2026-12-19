@@ -4,7 +4,7 @@ title: "What Does a Power Grid Foundation Model Learn?"
 date: 2026-12-17
 permalink: /blog/what-does-a-power-grid-foundation-model-learn/
 summary: "GridSFM learns a representation of system loading that transfers across power grids. Its dispatch predictions change much more when transmission limits are shuffled than when line impedances are shuffled."
-image: /images/blog/power-grid-foundation-model/fig1_demand_sweep.png
+image: /images/blog/power-grid-foundation-model/representation_of_unseen_french_grid.png
 ---
 
 <aside style="background: #f3f4f6; color: #24272b; padding: 16px 20px; margin: 0 0 24px; border-radius: 8px;">
